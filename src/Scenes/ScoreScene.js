@@ -10,6 +10,13 @@ class ScoreScene
     {
         this.game = game;
         this.saveManager = new SaveManager();
+        /**/
+        this.backButtonPos = { 
+            x: this.game.canvas.width - 40, 
+            y: this.game.canvas.height - 16,
+            width: 40,
+            height: 16
+        };
     }
 
     enter()
@@ -24,7 +31,7 @@ class ScoreScene
 
     update(keys)
     {
-        if(keys.isDown("Enter"))
+        if(keys.isDown("Enter") || keys.wasPressed(this.backButtonPos))
         {
             this.game.changeScene(1);
         }
@@ -56,7 +63,7 @@ class ScoreScene
             drawScoreInList(index);
         }
 
-        ctx.drawImage(images["sfkBack"], this.game.canvas.width - 40, this.game.canvas.height - 16);
+        ctx.drawImage(images["sfkBack"], this.backButtonPos.x, this.backButtonPos.y);
     }
 }
 

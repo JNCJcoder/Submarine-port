@@ -18,7 +18,7 @@ Você pode testar como ficou
 ## 🏗️ TO-DO
 
 - [x] Portar o audio (.mmf)
-- [ ] Finalizar controle mobile
+- [x] Finalizar controle mobile
 
 ## 🎮 Controles
 

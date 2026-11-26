@@ -5,7 +5,7 @@ import KeyHandler from './KeyHandler.js';
 /** @type {HTMLCanvasElement} */
 const canvas = document.getElementById("gameCanvas");
 const assetLoader = new AssetLoader();
-const keyHandler = new KeyHandler();
+const keyHandler = new KeyHandler(canvas);
 
 const assets = {
     images: {

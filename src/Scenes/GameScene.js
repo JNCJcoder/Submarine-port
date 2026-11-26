@@ -43,6 +43,25 @@ class GameScene
         /**/
         this.player = new Player();
         this.entities = new Entities();
+        /**/
+        this.pauseAreaPos = {
+            x: 1,
+            y: 1,
+            width: 128,
+            height: 15
+        };
+        this.backPauseAreaPos = {
+            x: 36,
+            y: 40,
+            width: 56,
+            height: 26
+        };
+        this.playableAreaPos = {
+            x: 1,
+            y: 16,
+            width: 126,
+            height: 203
+        };
     }
 
     enter()
@@ -72,7 +91,7 @@ class GameScene
 
     update(keys)
     {
-        if(keys.isDown("P"))
+        if(keys.isDown("P") || keys.wasPressed(this.pauseAreaPos))
         {
             keys.release("Enter");
             this.paused = !this.paused;
@@ -81,7 +100,7 @@ class GameScene
 
         if(this.paused)
         {
-            if(keys.isPressed("Enter"))
+            if(keys.isPressed("Enter") || keys.wasPressed(this.backPauseAreaPos))
             {
                 this.reset();
                 this.entities.reset();
@@ -147,14 +166,18 @@ class GameScene
             this.gameOverInfo.x -= 3;
         }
 
-        if(keys.isPressed("Enter"))
+        if(this.gameOver && this.entities.obstacles.length === 0)
         {
-            if(this.gameOver && this.entities.obstacles.length === 0)
+            if (keys.isPressed("Enter") || keys.wasPressed(this.playableAreaPos))
             {
                 this.reset();
                 this.audioManager.playBGM();
                 return;
             }
+        }
+
+        if(keys.isPressed("Enter") || keys.wasPressing())
+        {
             this.player.move(keys);
         }
     }

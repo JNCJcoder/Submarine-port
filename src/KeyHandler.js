@@ -2,8 +2,11 @@ import capitalize from "./Utils/Capitalize.js";
 
 class KeyHandler
 {
-    constructor()
+    constructor(canvas)
     {
+		this.canvas = canvas;
+		this.touchedPos = { x: 0, y: 0 };
+		this.touching = false;
         this.keys = {};
 		this.supportedKeys = {
 		  ArrowUp: true,
@@ -29,20 +32,28 @@ class KeyHandler
 			this.keys[key] = true;
 		});
 
-
-		window.addEventListener("touchstart", (event) => {
+		window.addEventListener("pointerdown", (event) => {
 			event.preventDefault();
 
-			this.keys["Enter"] = true;
+			const rect = this.canvas.getBoundingClientRect();
 
-		}, { passive: false });
+			this.touchedPos.x = (event.clientX - rect.left) * (this.canvas.width / rect.width);
+  			this.touchedPos.y = (event.clientY - rect.top) * (this.canvas.height / rect.height);
 
-		window.addEventListener("touchend", (event) => {
+			this.touching = true;
+		});
+
+		window.addEventListener("pointerup", (event) => {
 			event.preventDefault();
 
-			this.keys["Enter"] = false;
+			this.touching = false;
+		});
 
-		}, { passive: false });
+		window.addEventListener("pointercancel", (event) => {
+			event.preventDefault();
+
+			this.touching = false;
+		});
     }
 
 	/**
@@ -74,6 +85,40 @@ class KeyHandler
 	release(key)
 	{
 		this.keys[key] = false;
+		/**/
+		this.touchedPos.x = 0;
+		this.touchedPos.y = 0;
+		this.touching = false;
+	}
+
+	/**
+	 * Was Pressed
+	 * @param {{x: number, y: number, width: number, height: number}} area
+	 */
+	wasPressed(area)
+	{
+		const insideAreaX = this.touchedPos.x >= area.x && this.touchedPos.x <= area.x + area.width;
+		const insideAreaY = this.touchedPos.y >= area.y && this.touchedPos.y <= area.y + area.height;
+		
+		const insideArea = insideAreaX && insideAreaY;
+
+		if (insideArea)
+		{
+			this.touchedPos.x = 0;
+			this.touchedPos.y = 0;
+
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Was Pressing
+	 */
+	wasPressing()
+	{
+		return this.touching;
 	}
 }
 

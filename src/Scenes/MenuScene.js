@@ -1,3 +1,4 @@
+const OPTION_WIDTH = 95;
 const OPTION_HEIGHT = 20;
 const OPTION_START_Y = 28;
 
@@ -41,6 +42,19 @@ class MenuScene
         {
             this.game.changeScene(SELECTION_SCENES[this.selectNumber]);
         }
+        else
+        {
+            for (let index = 0; index < SELECTION_SCENES.length; index++)
+            {
+                const y = 25 + (20 * index);
+    
+                if(keys.wasPressed({ x: 29, y: y, width: OPTION_WIDTH, height: OPTION_HEIGHT }))
+                {
+                    this.selectNumber = index;
+                    this.game.changeScene(SELECTION_SCENES[index]);
+                }
+            }
+        }
 
         if(this.game.cycle % RUN_ANIMATION_SPEED === 0)
         {
@@ -60,7 +74,7 @@ class MenuScene
         ctx.drawImage(images[`run${this.runFrame}`], 5, optionY);
 
         ctx.fillStyle = "black";
-        ctx.fillRect(25, optionY, 95, 20);
+        ctx.fillRect(25, optionY, OPTION_WIDTH, OPTION_HEIGHT);
 
         ctx.fillStyle = "white";
         ctx.font = "bold 16px Arial";

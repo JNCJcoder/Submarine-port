@@ -3,6 +3,13 @@ class StartScene
     constructor(game)
     {
         this.game = game;
+        /**/
+        this.startPos = { 
+            x: 1,
+            y: 1,
+            width: this.game.canvas.width,
+            height: this.game.canvas.height 
+        };
     }
 
     enter()
@@ -17,8 +24,7 @@ class StartScene
 
     update(keys)
     {
-        
-        if(keys.isDown("Enter"))
+        if(keys.isDown("Enter") || keys.wasPressed(this.startPos))
         {
             this.game.changeScene(1);
         }
